@@ -32,7 +32,10 @@ const prevUrl = currentPage === 2 ? '/videos/' : `/videos/page/${currentPage - 1
 const nextUrl = currentPage < totalPages ? `/videos/page/${currentPage + 1}/` : undefined;
 ---
 
-<Base title="Videos" description="YouTube videos by Nicolò Rebughini (in Italian)">
+<Base
+  title={`Videos – Page ${currentPage}`}
+  description={`Page ${currentPage} of Nicolò Rebughini’s Italian video archive, featuring “${pageVideos[0].title}”.`}
+>
   <VideoList
     videos={pageVideos}
     currentPage={currentPage}

@@ -49,7 +49,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap(), singleSitemap()],
+  integrations: [
+    sitemap({ customPages: ['https://nirebu.com/parking-simulator.html'] }),
+    singleSitemap(),
+  ],
   markdown: {
     shikiConfig: {
       theme: 'github-dark',
