@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { SITE, videos } from '../data/site';
+
+const lessons = videos.filter(video => video.title.startsWith('Corso Ruby - '))
+  .sort((a, b) => a.episode - b.episode)
+  .map(video => ({
+    title: video.title.slice('Corso Ruby - '.length),
+    description: video.description,
+    url: `https://www.youtube.com/watch?v=${video.youtube_id}`,
+  }));
+const title = `Corso Ruby in italiano: impara a programmare in ${lessons.length} lezioni`;
+const description = 'Un corso video di Ruby per principianti: parti da variabili e input, lavora con array e hash, poi leggi file JSON e sperimenta la crittografia con AES.';
+---
+
+<Base lang="it" title={title} description={description} schema={{
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: title,
+  description,
+  inLanguage: 'it',
+  author: { '@type': 'Person', name: SITE.title, url: SITE.url },
+}}>
+  <article>
+    <PageTitle title={title} />
+    <p class="mb-6 max-w-prose text-lg">Vuoi imparare a programmare con Ruby? In questo mio corso cominci con un programma che legge ciò che scrivi e ti risponde. Poi impari a organizzare i dati, a riusare il codice e a salvare il risultato in un file. L’ultima lezione mette insieme queste basi con un esempio di crittografia.</p>
+    <div class="mb-10 flex flex-wrap items-center gap-4">
+      <a class="btn-primary" href={lessons[0].url}>Inizia dalla lezione 1 su YouTube</a>
+      <a class="underline" href="https://www.youtube.com/playlist?list=PLrwPD9g3LY7IDGPJPVcNarrIGPbh0IelA">Apri la playlist completa</a>
+    </div>
+    <h2 class="mb-4 text-2xl font-bold">Programma del corso</h2>
+    <ol class="space-y-5" role="list">
+      {lessons.map(lesson => (
+        <li>
+          <a class="font-bold underline" href={lesson.url}>{lesson.title}</a>
+          <p class="mt-1 text-gray-700">{lesson.description}</p>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>

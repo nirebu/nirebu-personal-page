@@ -12,6 +12,7 @@ interface ArticleMeta {
 
 interface Props {
   title: string;
+  lang?: 'en' | 'it';
   description?: string;
   ogType?: 'website' | 'article';
   article?: ArticleMeta;
@@ -22,6 +23,7 @@ interface Props {
 
 const {
   title,
+  lang = 'en',
   description = 'Nicolò Rebughini — Senior Software Engineer writing about Ruby, Rails, AI and cybersecurity. Blog, projects and videos.',
   ogType = 'website',
   article,
@@ -36,7 +38,7 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,7 +81,7 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
   <body class="flex flex-col min-h-screen font-mono" style="background-color: #f5f1e8;">
     <Navbar />
     <main
-      class="container max-w-5xl mx-auto px-12 py-16 lg:px-8 flex-grow"
+      class="container max-w-5xl mx-auto px-12 pt-8 pb-16 lg:px-8 flex-grow"
       style="background-color: #faf8f3;"
       aria-label="Content"
     >
