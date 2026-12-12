@@ -1,4 +1,7 @@
 User-agent: *
 Disallow:
+# Signal how crawlers and AI may use the content: search results, live AI
+# answers (ai-input) and model training (ai-train) are all allowed.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://nirebu.com/sitemap.xml

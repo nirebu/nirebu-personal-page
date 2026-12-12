@@ -15,3 +15,11 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Serve Markdown alternates (`<page>.md`, generated at build time) with proper
+# content negotiation: `Accept: text/markdown` gets the Markdown version,
+# HTML pages get `Link: <…>; rel="alternate"; type="text/markdown"` and both
+# representations carry `Vary: Accept`. See netlify/edge-functions/markdown.ts.
+[[edge_functions]]
+  function = "markdown"
+  path = "/*"

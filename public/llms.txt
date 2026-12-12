@@ -1,0 +1,29 @@
+# Nicolò Rebughini
+
+> Personal site of Nicolò Rebughini, Senior Software Engineer writing about Ruby, Rails, AI and cybersecurity. Blog, projects, tools, talks and videos. Every page also has a Markdown version at the same URL plus `.md` (for example https://nirebu.com/blog/ becomes https://nirebu.com/blog/index.md).
+
+## Pages
+
+- [Home](https://nirebu.com/): Introduction, current work and latest posts.
+- [About](https://nirebu.com/about/): Bio, background and how to get in touch.
+- [Blog](https://nirebu.com/blog/): All articles on Ruby, Rails, AI, email deliverability and cybersecurity.
+- [Videos](https://nirebu.com/videos/): Italian-language video tutorials on Ruby, Rails, AI and digital awareness.
+- [Talks](https://nirebu.com/talks/): Conference talks with slides and recordings.
+- [Projects](https://nirebu.com/projects/): Larger things built by Nicolò Rebughini.
+- [Tools](https://nirebu.com/tools/): Small browser utilities.
+- [Corso Ruby](https://nirebu.com/corso-ruby/): Free Ruby course in Italian, lesson by lesson.
+- [Email Reputation Explained Well](https://nirebu.com/books/email-reputation-explained-well/): The book on email sender reputation and deliverability.
+
+## Projects
+
+- [Stock Clipper](https://nirebu.com/projects/stock-clipper/): Browser extension that clips stock data into a spreadsheet.
+- [Festeggiati.it](https://nirebu.com/projects/festeggiati/): Italian birthday-wish site.
+
+## Tools
+
+- [I'm out of black](https://nirebu.com/tools/out-of-black/): Client-side tool to invert page colors, for OLED screens.
+
+## Feeds
+
+- [RSS](https://nirebu.com/rss.xml): New blog posts as they are published.
+- [Sitemap](https://nirebu.com/sitemap.xml): Every page on the site.

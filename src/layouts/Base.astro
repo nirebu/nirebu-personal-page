@@ -33,6 +33,17 @@ const {
 } = Astro.props as Props;
 const siteUrl = (Astro.site?.toString() ?? 'https://nirebu.com/').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, siteUrl + '/').toString();
+// Markdown alternate URL for this page (`/blog/foo/` → `/blog/foo/index.md`),
+// generated at build time by scripts/generate-markdown.mjs and served with
+// `Content-Type: text/markdown` via the Netlify edge function.
+// Astro prerenders 404.astro as /404.html even though its URL path is /404/.
+const pagePath = Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname;
+const markdownPath = pagePath.endsWith('.html')
+  ? pagePath.replace(/\.html$/, '.md')
+  : pagePath.endsWith('/')
+    ? `${pagePath}index.md`
+    : `${pagePath}.md`;
+const markdownUrl = new URL(markdownPath, siteUrl + '/').toString();
 const fullTitle = title === 'Home' ? 'Nicolò Rebughini' : `${title} | Nicolò Rebughini`;
 const ogImage = new URL(image.src, siteUrl + '/').toString();
 ---
@@ -73,6 +84,7 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={image.alt} />
     <link rel="alternate" type="application/rss+xml" title="Nicolò Rebughini" href="/rss.xml" />
+    <link rel="alternate" type="text/markdown" href={markdownUrl} />
     {schema && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
