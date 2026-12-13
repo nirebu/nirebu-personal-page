@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import PostHog from '../components/PostHog.astro';
 
 interface ArticleMeta {
   publishedTime?: string;
@@ -88,7 +87,6 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
     {schema && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
-    {import.meta.env.PROD && <PostHog />}
   </head>
   <body class="flex flex-col min-h-screen font-mono" style="background-color: #f5f1e8;">
     <Navbar />
