@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Prose from '../../components/Prose.astro';
+
+const appUrl = 'https://tergo.nirebu.com/';
+const description = 'A peer-to-peer retrospective tool for small teams. Share a link, write cards, vote and agree on who does what next. No accounts required.';
+const board = {
+  src: '/assets/images/tergo.jpg',
+  width: 1320,
+  height: 730,
+  alt: 'Tergo board with eight cards grouped under Went well, Didn’t go well, Should continue and Want to try next',
+};
+---
+
+<Base
+  title="Tergo"
+  description={description}
+  image={board}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Tergo',
+    description,
+    url: appUrl,
+    applicationCategory: 'BusinessApplication',
+  }}
+>
+  <PageTitle title="Tergo" />
+  <Prose>
+    <p>I built Tergo for small teams that want to run a retrospective without signing everyone up for another service. Open a room, share the invite link and get to work.</p>
+    <p><strong>Use it with people you trust.</strong> Cards and votes aren’t anonymous. Everyone’s browser gets a copy of the whole board, even before the host reveals it.</p>
+  </Prose>
+
+  <div class="flex flex-wrap gap-3 my-6">
+    <a class="btn-primary" href={appUrl}>Launch Tergo</a>
+    <a class="btn-secondary" href="https://github.com/nirebu/tergo">Source on GitHub</a>
+  </div>
+
+  <a href={board.src}>
+    <img {...board} class="w-full border-2 border-gray-800" />
+  </a>
+
+  <Prose>
+    <h2>From cards to commitments</h2>
+    <p>Start with a quick weather check-in. Everyone writes independently, then the host reveals the cards. Group related ideas, vote on what matters and work through the topics in order.</p>
+    <p>“Reviews piled up on Friday” is a useful observation. “Giulia will set up a reviewer rotation by Monday” is something you can check next time. Write the action and its owner next to the discussion, then export the summary as Markdown or JSON.</p>
+
+    <h2>When to use something else</h2>
+    <p><strong>You need confidential feedback.</strong> The reveal button controls what’s on screen. Participants can inspect the underlying data. Anyone with the room code can join. If you’re hosting, use <strong>Copy invite link</strong> rather than sharing your address bar, which also contains your host recovery key.</p>
+    <p><strong>You need guaranteed connectivity.</strong> Public trackers and relays help browsers find each other. Each browser connects directly to every other browser over WebRTC. That gets expensive in large groups, and a corporate firewall or VPN can stop people connecting altogether.</p>
+    <p><strong>You need a permanent archive.</strong> The host’s browser saves the room locally. There’s no server-side history to recover if you clear that data. Export the summary before you leave.</p>
+    <p><strong>You need an isolated deployment.</strong> You can serve the four static files yourself, but compatible copies of Tergo use the same room discovery network. A different domain doesn’t give you private rooms.</p>
+  </Prose>
+</Base>
