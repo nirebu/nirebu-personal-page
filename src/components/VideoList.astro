@@ -15,44 +15,19 @@ interface Props {
 const { videos, currentPage, totalPages, prevUrl, nextUrl } = Astro.props as Props;
 ---
 
-<article class="post font-mono">
+<article>
   <PageTitle title="Videos" />
-
   <Prose>
-    <p>Here is a collection of my YouTube videos (in Italian 🇮🇹). I talk about Digital Awareness, Ruby Programming, and sometimes Artificial Intelligence.</p>
+    <p>I make videos in Italian about programming, AI and digital security. If you’re new to Ruby, start with the <a href="/corso-ruby/" hreflang="it">Ruby course in Italian</a>.</p>
   </Prose>
-
-  <div class="bg-gray-800 text-white p-6 border-2 border-gray-800 mb-8 mt-6">
-    <div class="text-sm text-purple-400 mb-2 font-bold">FEATURED</div>
-    <h3 class="text-xl font-bold mb-2">🎓 Ruby Course</h3>
-    <div class="text-gray-300 text-sm">
-      New to Ruby? Follow the{' '}
-      <a href="/corso-ruby/" hreflang="it" class="underline font-semibold text-white hover:text-purple-400">Ruby course in Italian</a>{' '}
-      from the first lesson, or jump straight to a topic.
-    </div>
+  <div class="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2" lang="it">
+    {videos.map((video) => <VideoCard video={video} />)}
   </div>
-
-  <div class="mt-8 grid gap-6 md:grid-cols-1 mb-12">
-    {videos.map((video) => (
-      <VideoCard video={video} />
-    ))}
-  </div>
-
   {totalPages > 1 && (
-    <div class="flex justify-between items-center mt-8 mb-12">
-      {prevUrl ? (
-        <a href={prevUrl} class="btn-primary">&larr; Newer Videos</a>
-      ) : (
-        <span />
-      )}
-      <span class="text-gray-600 text-sm uppercase tracking-wider font-bold">
-        Page {currentPage} of {totalPages}
-      </span>
-      {nextUrl ? (
-        <a href={nextUrl} class="btn-primary">Older Videos &rarr;</a>
-      ) : (
-        <span />
-      )}
-    </div>
+    <nav class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6 text-base" aria-label="Video pages">
+      {prevUrl && <a class="text-link" href={prevUrl} rel="prev">← Newer videos</a>}
+      <span class="text-muted">Page {currentPage} of {totalPages}</span>
+      {nextUrl && <a class="text-link" href={nextUrl} rel="next">Older videos →</a>}
+    </nav>
   )}
 </article>

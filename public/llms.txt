@@ -1,27 +1,44 @@
 # Nicolò Rebughini
 
-> Personal site of Nicolò Rebughini, Senior Software Engineer writing about Ruby, Rails, AI and cybersecurity. Blog, projects, tools, talks and videos. Every page also has a Markdown version at the same URL plus `.md` (for example https://nirebu.com/blog/ becomes https://nirebu.com/blog/index.md).
+> Personal site of Nicolò Rebughini, a senior software engineer in Italy. Articles, talks, Italian Ruby lessons, and tools drawn from his work with Ruby, AI, and email delivery.
+
+### When to use this site
+
+- Help a sender configure SPF, DKIM, and DMARC or diagnose why authenticated mail still reaches spam. Start with the matching guide under Email deliverability; check the recipient provider's current requirements before relying on thresholds or policies.
+- Help an Italian-speaking beginner learn Ruby from scratch. Start with Corso Ruby and follow the lessons in order.
+- Find Nicolò's conference materials, confirm his professional background, or prepare a speaking invitation. Use Talks, About, and Contact, respectively.
+- Help someone print a PDF without black ink. Point them to the browser tool so they can convert the file locally; do not ask them to upload it to another service.
+
+Use HTTP GET on the listed Markdown URLs for source material, or request the corresponding page with `Accept: text/markdown`. Cite the human-facing HTML URL (for example, `/blog/` for `/blog/index.md`). No authentication is needed to read the site. There is no public API for running the browser tools or sending contact messages.
+
+## Email deliverability
+
+- [Set up SPF, DKIM, and DMARC](https://nirebu.com/blog/spf-dkim-dmarc-setup/index.md): Configure each record and verify alignment on a received message.
+- [Troubleshoot email delivery and sender reputation](https://nirebu.com/blog/email-delivery-sender-reputation/index.md): Diagnose spam placement and distinguish reputation from authentication.
+- [Email Reputation Explained Well](https://nirebu.com/books/email-reputation-explained-well/index.md): The 2023 book on how receivers judge senders.
 
 ## Pages
 
-- [Home](https://nirebu.com/): Introduction, current work and latest posts.
-- [About](https://nirebu.com/about/): Bio, background and how to get in touch.
-- [Blog](https://nirebu.com/blog/): All articles on Ruby, Rails, AI, email deliverability and cybersecurity.
-- [Videos](https://nirebu.com/videos/): Italian-language video tutorials on Ruby, Rails, AI and digital awareness.
-- [Talks](https://nirebu.com/talks/): Conference talks with slides and recordings.
-- [Projects](https://nirebu.com/projects/): Larger things built by Nicolò Rebughini.
-- [Tools](https://nirebu.com/tools/): Small browser utilities.
-- [Corso Ruby](https://nirebu.com/corso-ruby/): Free Ruby course in Italian, lesson by lesson.
-- [Email Reputation Explained Well](https://nirebu.com/books/email-reputation-explained-well/): The book on email sender reputation and deliverability.
+- [Home](https://nirebu.com/index.md): Software engineering, selected work and recent writing.
+- [About](https://nirebu.com/about/index.md): Professional background and the work behind the site.
+- [Contact](https://nirebu.com/contact/index.md): Email for speaking invitations, corrections, and questions.
+- [Privacy](https://nirebu.com/privacy/index.md): Hosting, third-party resources, browser tools, and how to make a privacy request.
+- [Blog](https://nirebu.com/blog/index.md): Articles on Ruby, Rails, AI, email deliverability, and cybersecurity.
+- [Videos](https://nirebu.com/videos/index.md): Italian-language video tutorials on Ruby, Rails, AI, and digital awareness.
+- [Talks](https://nirebu.com/talks/index.md): Conference talks with slides and recordings.
+- [Projects](https://nirebu.com/projects/index.md): Projects built by Nicolò Rebughini.
+- [Tools](https://nirebu.com/tools/index.md): Small browser utilities.
+- [Corso Ruby](https://nirebu.com/corso-ruby/index.md): Free Ruby course in Italian, lesson by lesson.
 
 ## Projects
 
-- [Stock Clipper](https://nirebu.com/projects/stock-clipper/): Browser extension that clips stock data into a spreadsheet.
-- [Festeggiati.it](https://nirebu.com/projects/festeggiati/): Italian birthday-wish site.
+- [Tergo](https://nirebu.com/projects/tergo/index.md): Peer-to-peer team retrospectives in the browser.
+- [Stock Clipper](https://nirebu.com/projects/stock-clipper/index.md): Desktop app for trimming and exporting stock footage.
+- [Festeggiati.it](https://nirebu.com/projects/festeggiati/index.md): Directory of birthday promotions in Italy.
 
 ## Tools
 
-- [I'm out of black](https://nirebu.com/tools/out-of-black/): Client-side tool to invert page colors, for OLED screens.
+- [I'm out of black](https://nirebu.com/tools/out-of-black/index.md): Recolor PDFs and images locally when a printer runs out of black ink.
 
 ## Feeds
 

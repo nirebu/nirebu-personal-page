@@ -5,64 +5,51 @@ import Prose from '../components/Prose.astro';
 ---
 
 <Base title="About Me" description="About Nicolò Rebughini, Senior Software Engineer">
-  <PageTitle title="About me" />
-  <Prose>
-    <h2>Current Role</h2>
+  <PageTitle title="Hi, I’m Nicolò." />
+  <Prose class="text-xl">
     <p>
-      I'm currently working fully remote as a <strong>Senior Software Engineer</strong> at{' '}
-      <a href="https://fuzu.com">Fuzu</a>, where I focus on building and optimizing{' '}
-      intelligent job matching and recommendation systems. My work leverages{' '}
-      <strong>Ruby</strong>, <strong>Rails</strong>, <strong>Python</strong>,{' '}
-      <strong>AI</strong>, and <strong>multilanguage embeddings</strong> to tackle complex{' '}
-      data and recommendation challenges at scale.
+      I’m a senior software engineer at <a href="https://fuzu.com">Fuzu</a>.
+      I work remotely from Italy on job matching. The same problem looks different
+      depending on which side of the hiring process you’re on. Which role would be a
+      good next step for me? Who should I interview for this job?
     </p>
     <p>
-      In my spare time, I run a <strong>YouTube channel</strong> (in Italian 🇮🇹) covering{' '}
-      <strong>Cyber Security</strong>, <strong>Coding</strong>, and{' '}
-      <strong>Artificial Intelligence</strong>. My goal is to share what I learn, break{' '}
-      down real-world engineering practices, and make technical concepts accessible.{' '}
-      <a href="https://www.youtube.com/@nirebu">Check out the channel</a>.
+      One part I find particularly interesting is what happens when someone’s CV
+      describes exactly the experience an employer needs, but in a different language
+      from the job description.
     </p>
 
-    <h2>Past Experiences</h2>
-    <h3>Senior Software Engineer &amp; Team Lead at Nebulab</h3>
+    <h2>How I got here</h2>
     <p>
-      At <a href="https://nebulab.com">Nebulab</a>, I focused on designing and developing{' '}
-      distributed, resilient eCommerce systems with high throughput, performance, and{' '}
-      security in mind. I worked extensively with <strong>Ruby</strong>,{' '}
-      <strong>Rails</strong>, <strong>Stimulus</strong>, <strong>Heroku</strong>, and{' '}
-      <strong>AWS</strong> (Lambda, RDS, SQS, ECS) while leading engineering initiatives.
+      Before Fuzu, I led a team building e-commerce systems at <a href="https://nebulab.com">Nebulab</a>.
+      I helped colleagues adopt AI tools, wrote{' '}
+      <a href="https://github.com/nebulab/active_shopify_graphql">active_shopify_graphql</a> to make
+      Shopify’s API feel more familiar to Ruby developers, and{' '}
+      <a href="/talks/#accidentally-building-a-neural-network">accidentally built a neural network to pick coffee</a>.
     </p>
     <p>
-      I led the company's <strong>AI adoption initiative</strong>, standardising tooling,{' '}
-      governance, and knowledge sharing across teams. I also authored the open source Ruby{' '}
-      gem <a href="https://github.com/nebulab/active_shopify_graphql">active_shopify_graphql</a>,{' '}
-      which brings ActiveRecord-like domain modeling to Shopify GraphQL APIs.
+      Earlier, I built deployment infrastructure for a payment processor and looked after
+      more than 4,500 Postfix mail servers at an Italian email provider.
+      I could tell you exactly when a message left our servers. Explaining why it landed
+      in someone’s spam folder was a much harder job. I eventually{' '}
+      <a href="/books/email-reputation-explained-well/">wrote a book about it</a>.
     </p>
-
-    <h3>DevOps Consultant for Payment Processor</h3>
     <p>
-      Consultancy work as a <strong>DevOps Engineer</strong> kicking off a Kubernetes{' '}
-      environment and CI/CD pipeline for a Payment Processor. Tech stack was Java, Maven,{' '}
-      Jenkins, SonarQube, Kubernetes, Docker, and Oracle Cloud.
+      I also spent a decade in cinema post-production at <a href="https://www.magesticfilm.com/en/">Magestic Film</a>,
+      a company I co-founded. I still enjoy making <a href="/projects/stock-clipper/">tools for working with video</a>.
     </p>
 
-    <h3>DevOps Engineer at Email Service Provider</h3>
+    <h2>What I share</h2>
     <p>
-      <strong>DevOps Engineer</strong> at an Italian Email Service Provider, managing more{' '}
-      than 150 Linux VMs providing sharded NoSQL functionality with MongoDB and over 4,500{' '}
-      Postfix Mail Transfer Agents. Led the company-wide adoption of Ansible to automate{' '}
-      infrastructure management, later distilling these email administration insights into{' '}
-      a short ebook, <a href="/books/email-reputation-explained-well/">Email reputation explained well</a>.
+      When I finally figure something out, I like to explain the part that confused me.
+      Sometimes that becomes <a href="/blog/">an article</a> or{' '}
+      <a href="/talks/">a conference talk</a>. I also teach programming and talk about
+      AI and cybersecurity in Italian on <a href="https://www.youtube.com/@nirebu">YouTube</a>.
+      If you’re learning to code, my <a href="/corso-ruby/" hreflang="it">Ruby course</a> starts from scratch.
     </p>
-
-    <h3>Technical Co-Founder at Cinema Post Production Firm</h3>
     <p>
-      <strong>Technical Co-Founder</strong> and <strong>Managing Partner</strong> at{' '}
-      <a href="https://www.magesticfilm.com/en/">Magestic Film</a>, bridging the gap{' '}
-      between technical operations and business strategy. Managed high-end image mastering{' '}
-      to DCI standards, tuned video encoders, and automated post-production workflows with{' '}
-      custom scripts on Linux environments.
+      Want to compare notes or invite me to speak? <a href="mailto:me@nirebu.com">Write to me</a>.
+      And yes, the accent in Nicolò has broken its fair share of software.
     </p>
   </Prose>
 </Base>

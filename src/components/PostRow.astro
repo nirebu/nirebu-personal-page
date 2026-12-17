@@ -3,28 +3,25 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  compact?: boolean;
 }
 
-const { post } = Astro.props as Props;
+const { post, compact = false } = Astro.props as Props;
+const Heading = compact ? 'h3' : 'h2';
 
 function formatDate(d: Date) {
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 ---
 
-<article class="py-4 border-b border-gray-200 list-none last:border-b-0">
-  <h3 class="mb-2">
-    <a
-      class="text-lg font-bold text-black hover:text-purple-600 transition-colors font-mono"
-      href={`/blog/${post.id}/`}
-    >
-      <span class="text-purple-600">[</span>{post.data.title}<span class="text-purple-600">]</span>
-    </a>
-  </h3>
-  {post.data.description && (
-    <p class="mt-2 text-sm text-black font-mono">{post.data.description}</p>
-  )}
-  <p class="mt-2 text-xs text-black font-mono">
-    <span class="text-purple-600 font-bold">$</span> published {formatDate(post.data.date)}
-  </p>
+<article class="flex flex-col-reverse justify-between gap-x-8 gap-y-1 border-b border-rule py-5 sm:flex-row sm:items-baseline">
+  <div>
+    <Heading class={compact ? 'text-[clamp(1.3125rem,2.1vw,1.875rem)] leading-[1.2] font-[450] tracking-[-0.03em]' : 'text-3xl'}>
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+    </Heading>
+    {!compact && post.data.description && (
+      <p class="mt-2 max-w-prose leading-snug text-muted">{post.data.description}</p>
+    )}
+  </div>
+  <time class:list={['shrink-0 text-muted', compact ? 'text-xs sm:text-sm' : 'text-base']} datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
 </article>

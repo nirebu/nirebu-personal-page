@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Prose from '../components/Prose.astro';
+---
+
+<Base title="Privacy" description="How nirebu.com handles visits, embedded content, browser tools, and email.">
+  <PageTitle title="Privacy" />
+  <Prose class="text-xl">
+    <p>
+      I’m <a href="/about/">Nicolò Rebughini</a>, and this notice covers my personal site at nirebu.com.
+      You can read the site without signing in. The site itself has no registration or contact form
+      and does not set cookies for analytics or advertising.
+    </p>
+
+    <h2>Visits and third-party content</h2>
+    <p>
+      The site is hosted by Netlify. It receives request information such as your IP address,
+      browser headers, and the URL you request when it serves a page. See
+      <a href="https://www.netlify.com/privacy/">Netlify’s privacy statement</a> for information about the hosting provider.
+      The video pages embed YouTube players, so loading a player can send request information to Google.
+      See <a href="https://policies.google.com/privacy">Google’s privacy policy</a> for how it handles that information.
+      Other sites linked from here have their own privacy policies.
+    </p>
+
+    <h2>Files and email</h2>
+    <p>
+      <a href="/tools/out-of-black/">I’m out of black</a> downloads the libraries it needs from cdnjs and unpkg.
+      The tool processes the file you choose in your browser and does not upload it to nirebu.com.
+      If you email me, your address and what you send are used to read and respond to your message.
+      You don’t need to send a private document to report a problem.
+    </p>
+    <p>
+      To ask about the personal data you’ve shared with me or request access, correction, or deletion,
+      email <a href="mailto:me@nirebu.com">me@nirebu.com</a>. See the <a href="/contact/">contact page</a>
+      for what to include when writing about the site.
+    </p>
+  </Prose>
+</Base>

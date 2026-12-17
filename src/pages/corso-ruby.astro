@@ -29,12 +29,12 @@ const description = 'Un corso video di Ruby per principianti: parti da variabili
       <a class="btn-primary" href={lessons[0].url}>Inizia dalla lezione 1 su YouTube</a>
       <a class="underline" href="https://www.youtube.com/playlist?list=PLrwPD9g3LY7IDGPJPVcNarrIGPbh0IelA">Apri la playlist completa</a>
     </div>
-    <h2 class="mb-4 text-2xl font-bold">Programma del corso</h2>
-    <ol class="space-y-5" role="list">
+    <h2 class="mb-4 text-3xl">Programma del corso</h2>
+    <ol class="divide-y divide-rule border-y border-rule" role="list">
       {lessons.map(lesson => (
-        <li>
-          <a class="font-bold underline" href={lesson.url}>{lesson.title}</a>
-          <p class="mt-1 text-gray-700">{lesson.description}</p>
+        <li class="py-5">
+          <a class="font-serif text-2xl hover:underline" href={lesson.url}>{lesson.title}</a>
+          <p class="mt-1 text-muted">{lesson.description}</p>
         </li>
       ))}
     </ol>

@@ -35,7 +35,7 @@ const schema = {
 };
 
 function formatDate(d: Date) {
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 ---
 
@@ -46,28 +46,19 @@ function formatDate(d: Date) {
   article={{ publishedTime, tags, author: 'Nicolò Rebughini' }}
   schema={schema}
 >
-  <article itemscope itemtype="http://schema.org/BlogPosting" class="font-mono">
+  <article itemscope itemtype="http://schema.org/BlogPosting" class="mx-auto max-w-[43rem]">
     <PageTitle title={post.data.title} itemprop="name headline" />
-    <div class="mb-8">
-      {post.data.description && (
-        <blockquote class="border-l-4 border-purple-600 bg-gray-50 p-4 my-6 font-mono text-black">
-          <span class="text-purple-600 font-bold">&gt; </span>{post.data.description}
-        </blockquote>
-      )}
-      <p class="text-sm text-black font-mono">
-        <span class="text-purple-600 font-bold">$</span> published_on{' '}
-        <time class="font-bold" datetime={post.data.date.toISOString()} itemprop="datePublished">
-          {formatDate(post.data.date)}
-        </time>{' '}
-        --author{' '}
-        <span itemprop="author" itemscope itemtype="http://schema.org/Person">
-          <a class="font-bold underline decoration-purple-600 underline-offset-4" itemprop="url" href="/about/"><span itemprop="name">Nicolò Rebughini</span></a>
-        </span>
-      </p>
-    </div>
-
-    <Prose class="mt-8" itemprop="articleBody">
+    {post.data.description && (
+      <p class="mb-5 text-xl leading-snug text-pretty text-muted sm:text-2xl">{post.data.description}</p>
+    )}
+    <p class="mb-9 border-b border-rule pb-6 text-base text-muted">
+      By <span itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <a class="text-link" itemprop="url" href="/about/"><span itemprop="name">Nicolò Rebughini</span></a>
+      </span> · <time datetime={publishedTime} itemprop="datePublished">{formatDate(post.data.date)}</time>
+    </p>
+    <Prose class="text-[1.2rem] leading-[1.7]" itemprop="articleBody">
       <Content />
     </Prose>
+    <a class="text-link mt-6 inline-block" href="/blog/">← All articles</a>
   </article>
 </Base>

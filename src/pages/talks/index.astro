@@ -31,19 +31,15 @@ const schema = talks.flatMap((talk) =>
 ---
 
 <Base title="Talks" description="Conference talks by Nicolò Rebughini" schema={schema}>
-  <article class="post font-mono">
+  <article>
     <PageTitle title="Talks" />
-
     <Prose>
-      <p>
-        Conference talks I have given about Ruby, Rails and building AI-shaped things without
-        leaving the ecosystem. Recordings are linked where available.
-      </p>
+      <p>I give conference talks about the things that surprised me while building software. If you’d like me to speak at your event, <a href="mailto:me@nirebu.com">get in touch</a>.</p>
     </Prose>
 
     {talks.map((talk) => (
-      <section id={talk.slug} class="mt-12 mb-16">
-        <h2 class="text-2xl leading-tight font-bold text-gray-800 mb-3">{talk.title}</h2>
+      <section id={talk.slug} class="mt-10 scroll-mt-8 border-t border-rule pt-8">
+        <h2 class="mb-4 max-w-[36ch] text-3xl sm:text-4xl">{talk.title}</h2>
 
         <Prose>
           <p>{talk.abstract}</p>
@@ -57,9 +53,7 @@ const schema = talks.flatMap((talk) =>
           </p>
         )}
 
-        <h3 class="text-sm uppercase tracking-wider text-purple-600 font-bold mt-8 mb-4">
-          Given at
-        </h3>
+        <h3 class="kicker mt-10 mb-4">Recordings</h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {talk.appearances.map((appearance) => (

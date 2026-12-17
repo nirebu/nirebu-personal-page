@@ -1,15 +1,24 @@
 ---
+import { SITE } from '../data/site';
 ---
 
-<footer class="text-center pb-6 pt-8 bg-white font-mono" style="box-shadow: 0 -1px 0 0 rgba(0,0,0,0.1);">
-  <div class="text-sm text-black">
-    <p>
-      $ built_by{' '}
-      <a class="font-bold text-black hover:text-purple-600 transition-colors" href="https://www.linkedin.com/in/nicolo-rebughini/">nicolo_rebughini</a>{' '}
-      --with{' '}
-      <a rel="noopener" class="font-bold text-black hover:text-purple-600 transition-colors" href="https://astro.build/">astro</a>{' '}
-      +{' '}
-      <a class="font-bold text-black hover:text-purple-600 transition-colors" rel="noopener" href="https://tailwindcss.com/">tailwind</a>
-    </p>
+<footer class="page-width">
+  <div class="flex flex-wrap justify-between gap-6 border-t border-rule pt-8 pb-12 text-base text-muted">
+    <div>
+      <a class="font-serif text-2xl tracking-tight text-ink" href="mailto:me@nirebu.com">me@nirebu.com</a>
+      <div class="mt-1 flex flex-wrap gap-x-5">
+        <a href="https://github.com/nirebu">GitHub</a>
+        <a href="https://www.linkedin.com/in/nicolo-rebughini/">LinkedIn</a>
+        <a href={SITE.youtubeUrl}>YouTube</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+    <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="More work">
+      <a href="/books/email-reputation-explained-well/">My book</a>
+      <a href="/tools/">Tools</a>
+      <a href="/corso-ruby/" lang="it" hreflang="it">Corso Ruby</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
   </div>
 </footer>

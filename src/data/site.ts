@@ -1,7 +1,7 @@
 export const SITE = {
   title: 'Nicolò Rebughini',
   description:
-    'Nicolò Rebughini — Senior Software Engineer writing about Ruby, Rails, AI and cybersecurity. Blog, projects and videos.',
+    'Nicolò Rebughini, senior software engineer in Italy. Articles, conference talks and practical tools from my work with Ruby, AI and email delivery.',
   url: 'https://nirebu.com',
   youtubeUrl: 'https://www.youtube.com/@nirebu',
 } as const;
