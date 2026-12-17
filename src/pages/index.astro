@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import CardLink from '../components/CardLink.astro';
-import Prose from '../components/Prose.astro';
+import PostRow from '../components/PostRow.astro';
+import Poster from '../components/Poster.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
@@ -10,10 +10,6 @@ const posts = (await getCollection('blog', ({ data }) => data.published !== fals
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 const latest = posts.slice(0, 4);
-
-function formatDate(d: Date) {
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
 ---
 
 <Base
@@ -30,60 +26,77 @@ function formatDate(d: Date) {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Nicolò Rebughini',
+      description: 'Senior software engineer in Italy working on job matching at Fuzu. He writes about software engineering and email delivery and teaches Ruby in Italian.',
       url: SITE.url,
       jobTitle: 'Senior Software Engineer',
       sameAs: [SITE.youtubeUrl, 'https://www.linkedin.com/in/nicolo-rebughini/'],
     },
   ]}
 >
-  <section class="mb-16">
-    <h1 class="text-5xl lg:text-6xl font-bold text-gray-800 mb-4 leading-tight">
-      I'm Nicolò<span class="cursor-blink" aria-hidden="true"></span>
+  <section class="flex flex-col gap-4.5 pt-10 pb-8.5 min-[721px]:py-[clamp(3.375rem,5.25vw,5rem)] min-[901px]:flex-row min-[901px]:items-center min-[901px]:justify-between">
+    <h1 class="text-[11.2vw] leading-[1.01] font-normal tracking-[-0.055em] min-[721px]:text-[9vw] min-[901px]:text-[min(6.1vw,5.4375rem)]">
+      I build systems.<br />
+      I share <em class="text-accent">what I learn.</em>
     </h1>
-    <p class="text-lg text-gray-600 font-mono mb-8">
-      Senior Software Engineer · Ruby, Rails, AI — working remotely
+    <p class="max-w-[52ch] text-[clamp(1rem,1.3vw,1.1875rem)] leading-normal text-pretty min-[901px]:w-[36%] min-[901px]:max-w-[35ch]">
+      I’m Nicolò, a software engineer in Italy. At <a class="text-link" href="https://fuzu.com">Fuzu</a>,
+      I help people choose their next career move and employers make smarter hiring decisions.
+      I also make <a class="text-link" href="/tools/">little tools</a> and teach Ruby <a class="text-link" href="/corso-ruby/" hreflang="it">in Italian</a>.
     </p>
-
-    <Prose class="text-lg">
-      <p>
-        At <a href="https://fuzu.com">Fuzu</a> I'm building scalable products as a{' '}
-        <strong>Senior Software Engineer</strong>. Everything I do combines{' '}
-        <strong>Software Engineering</strong>, <strong>Cyber Security</strong>, and a passion{' '}
-        for modern tech.
-      </p>
-      <p>
-        My current tech stack includes <strong>Ruby</strong>, <strong>Rails</strong>,{' '}
-        <strong>Python</strong>, <strong>AI</strong>, and <strong>multilanguage embeddings</strong>.{' '}
-        I also run a <a href={SITE.youtubeUrl}><strong>YouTube channel</strong></a> (in Italian 🇮🇹){' '}
-        about <strong>Coding</strong>, <strong>AI</strong>, and{' '}
-        <strong>Cyber Security Awareness</strong>.
-      </p>
-      <p>
-        I also wrote <a href="/books/email-reputation-explained-well/">Email reputation explained well</a>,
-        a short guide to what happens between hitting send and reaching someone’s inbox.
-      </p>
-      <p>
-        Reach out <a href="mailto:me@nirebu.com">via email</a> or check out my work below.
-      </p>
-    </Prose>
   </section>
 
-  <section class="mb-12">
-    <SectionHeading title="Latest work" />
-  </section>
-
-  <div class="home font-mono">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-      {latest.map((post, i) => (
-        <CardLink
-          href={`/blog/${post.id}/`}
-          index={i + 1}
-          title={post.data.title}
-          description={formatDate(post.data.date)}
+  <section class="mb-8.5 min-[721px]:mb-10.5 min-[901px]:mb-14.5">
+    <SectionHeading title="Selected works">
+      <a class="text-accent hover:underline" href="/about/">About me <span aria-hidden="true">↗</span></a>
+    </SectionHeading>
+    <div class="mt-4 grid grid-cols-2 min-[721px]:mt-5 min-[901px]:grid-cols-4">
+      <Poster href="/talks/#accidentally-building-a-neural-network" kind="Talk" action="Watch the talk" class="bg-[#ac3629] text-[#fff0c8]">
+        <h3 class="text-[13.5cqw] leading-[0.98] font-[450] tracking-[-0.052em]">Accidentally<br />building a<br />neural network</h3>
+        <svg slot="art" viewBox="0 0 240 115" fill="none" stroke="currentColor">
+          {Array.from({ length: 19 }, (_, i) => {
+            const x = 45 + i * 8.6;
+            return <ellipse cx={x} cy="57" rx="25" ry="56" transform={`rotate(${i * 8 - 70} ${x} 57)`} />;
+          })}
+        </svg>
+      </Poster>
+      <Poster href="/books/email-reputation-explained-well/" kind="Book" action="Read the book" class="bg-[#f2c045] text-[#28241b]">
+        <h3 class="font-sans text-[12.4cqw] leading-[0.98] font-[690] tracking-[-0.064em]">Email<br />reputation<br />explained well</h3>
+        <svg slot="art" viewBox="0 0 240 105" fill="none" stroke="currentColor" stroke-width="3">
+          {Array.from({ length: 10 }, (_, i) => <path d={`M-30 ${i * 10 + 12}q34 23 72 0t72 0t72 0t72 0`} />)}
+        </svg>
+      </Poster>
+      <Poster href="/projects/tergo/" kind="Software" action="Explore the app" class="bg-[#214e40] text-[#fff0ce]">
+        <h3 class="text-[24cqw] leading-[0.92] font-normal tracking-[-0.064em] italic">Tergo</h3>
+        <p class="mt-[4cqw] text-[6.5cqw] leading-tight tracking-tight">Team retrospectives</p>
+        <svg slot="art" viewBox="0 0 240 112" fill="none" stroke="currentColor" stroke-width="2">
+          <g transform="rotate(-12 120 56)">
+            {[1, 3, 2, 1, 3, 2].map((votes, i) => (
+              <g transform={`translate(${i * 54 - 39} 28)`}>
+                <path d="M0 0H44V34L34 44H0ZM34 44V34H44" />
+                {Array.from({ length: votes }, (_, vote) => (
+                  <circle cx={9 + vote * 10} cy="10" r="3" fill="currentColor" stroke="none" />
+                ))}
+              </g>
+            ))}
+          </g>
+        </svg>
+      </Poster>
+      <Poster href="/blog/the-shadow-crew/" kind="Essay" action="Read the essay" class="bg-[#ccc4df] text-[#24212e]">
+        <h3 class="text-[15.8cqw] leading-[0.91] font-[450] tracking-[-0.052em]">The<br />Shadow<br /><em>Crew</em></h3>
+        <img
+          slot="art"
+          class="h-[42cqw] w-[200%] max-w-none object-cover object-[left_54%] mix-blend-multiply min-[721px]:h-[38cqw] min-[901px]:h-[48cqw]"
+          src="/assets/images/shadow-crew-bg.jpg"
+          alt=""
         />
-      ))}
+      </Poster>
     </div>
+  </section>
 
-    <a class="btn-primary" href="/blog/">VIEW ALL ARTICLES</a>
-  </div>
+  <section class="pb-11 min-[721px]:pb-18">
+    <SectionHeading title="Recent writing">
+      <a class="text-accent hover:underline" href="/blog/">All articles <span aria-hidden="true">↗</span></a>
+    </SectionHeading>
+    {latest.map((post) => <PostRow post={post} compact />)}
+  </section>
 </Base>

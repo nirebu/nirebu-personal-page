@@ -6,9 +6,12 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/generate-markdown.mjs",
     "preview": "astro preview",
+    "test": "npm run build && node --test tests/agent-readiness.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "astro": "^7.3.8",
     "sharp": "^0.35.5"
   },

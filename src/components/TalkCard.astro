@@ -19,7 +19,7 @@ const date = new Date(appearance.date).toLocaleDateString('en-US', {
 const label = `Watch "${talk.title}" at ${appearance.conference}`;
 ---
 
-<div class="bg-gray-800 text-white border-2 border-gray-800 hover:border-purple-600 transition-all h-full flex flex-col">
+<div>
   <a href={watchUrl} target="_blank" rel="noopener" class="group relative block" aria-label={label}>
     <img
       src={thumbnailUrl}
@@ -30,10 +30,10 @@ const label = `Watch "${talk.title}" at ${appearance.conference}`;
       class="w-full aspect-video object-cover"
     />
     <span
-      class="absolute inset-0 flex items-center justify-center bg-gray-900/40 group-hover:bg-gray-900/20 transition-colors"
+      class="absolute inset-0 grid place-items-center bg-black/10 transition-colors group-hover:bg-transparent"
     >
       <span
-        class="flex items-center justify-center w-16 h-16 rounded-full bg-purple-600 text-white"
+        class="grid size-14 place-items-center rounded-full bg-accent text-white"
       >
         <svg viewBox="0 0 24 24" class="w-7 h-7 fill-current" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
@@ -42,32 +42,14 @@ const label = `Watch "${talk.title}" at ${appearance.conference}`;
     </span>
   </a>
 
-  <div class="p-6 flex flex-col flex-1">
-    <div class="flex items-baseline justify-between gap-4 mb-1">
-      <span class="text-sm text-purple-400 font-bold">
-        {appearance.conferenceUrl ? (
-          <a
-            href={appearance.conferenceUrl}
-            target="_blank"
-            rel="noopener"
-            class="text-purple-400 hover:text-white transition-colors"
-          >
-            {appearance.conference}
-          </a>
-        ) : (
-          appearance.conference
-        )}
-      </span>
-      <span class="text-xs text-gray-400 whitespace-nowrap">{date}</span>
-    </div>
-    <p class="text-gray-400 text-sm mb-4">{appearance.location}</p>
-    <a
-      href={watchUrl}
-      target="_blank"
-      rel="noopener"
-      class="mt-auto text-xs uppercase tracking-wider font-bold text-white hover:text-purple-400 transition-colors"
-    >
-      Watch recording &nearr;
-    </a>
+  <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-3">
+    <span class="font-serif text-2xl">
+      {appearance.conferenceUrl ? (
+        <a href={appearance.conferenceUrl} target="_blank" rel="noopener">{appearance.conference}</a>
+      ) : appearance.conference}
+    </span>
+    <time class="text-base text-muted" datetime={appearance.date}>{date}</time>
   </div>
+  <p class="mb-2 text-base text-muted">{appearance.location}</p>
+  <a href={watchUrl} target="_blank" rel="noopener" class="text-link">Watch recording ↗</a>
 </div>

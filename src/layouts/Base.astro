@@ -1,7 +1,11 @@
 ---
 import '../styles/global.css';
+import newsreaderUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import newsreaderItalicUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
+import dmSansUrl from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
 
 interface ArticleMeta {
   publishedTime?: string;
@@ -23,7 +27,7 @@ interface Props {
 const {
   title,
   lang = 'en',
-  description = 'Nicolò Rebughini — Senior Software Engineer writing about Ruby, Rails, AI and cybersecurity. Blog, projects and videos.',
+  description = SITE.description,
   ogType = 'website',
   article,
   image = { src: '/og.png', width: 1200, height: 630, alt: 'Nicolò Rebughini — Senior Software Engineer' },
@@ -52,10 +56,15 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSansUrl} as="font" type="font/woff2" crossorigin />
+    {Astro.url.pathname === '/' && (
+      <link rel="preload" href={newsreaderItalicUrl} as="font" type="font/woff2" crossorigin />
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Nicolò Rebughini" />
-    <meta name="theme-color" content="#faf8f3" />
+    <meta name="theme-color" content="#faf8f2" />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -88,13 +97,9 @@ const ogImage = new URL(image.src, siteUrl + '/').toString();
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
   </head>
-  <body class="flex flex-col min-h-screen font-mono" style="background-color: #f5f1e8;">
+  <body class="flex min-h-screen flex-col">
     <Navbar />
-    <main
-      class="container max-w-5xl mx-auto px-12 pt-8 pb-16 lg:px-8 flex-grow"
-      style="background-color: #faf8f3;"
-      aria-label="Content"
-    >
+    <main class:list={['page-width grow', title !== 'Home' && 'py-12 sm:py-16 lg:py-20']} aria-label="Content">
       <slot />
     </main>
     <Footer />

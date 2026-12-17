@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Prose from '../components/Prose.astro';
+---
+
+<Base title="Contact" description="How to reach Nicolò Rebughini about this site, a project, or a speaking invitation.">
+  <PageTitle title="Contact" />
+  <Prose class="text-xl">
+    <p>
+      I’m <a href="/about/">Nicolò Rebughini</a>, the software engineer behind this site.
+      The best way to reach me is to email <a href="mailto:me@nirebu.com">me@nirebu.com</a>.
+      You can write in English or Italian. This address is for my personal work and this site,
+      not for account or product support from my employer.
+    </p>
+
+    <h2>Speaking and articles</h2>
+    <p>
+      If you’d like me to speak at an event, tell me the date, format, location or time zone,
+      and what your audience already knows about the topic. My <a href="/talks/">talks page</a>
+      has past topics and recordings. If you’re writing about an article, include its URL and
+      the passage you want to discuss or correct.
+    </p>
+
+    <h2>Projects and privacy</h2>
+    <p>
+      For a problem with one of my tools, include the page link, your browser or app version,
+      and what you expected to happen. A short example is more useful than a private document;
+      please leave out passwords and other sensitive information. For questions about the site’s
+      handling of personal data, see the <a href="/privacy/">privacy notice</a>.
+    </p>
+  </Prose>
+</Base>

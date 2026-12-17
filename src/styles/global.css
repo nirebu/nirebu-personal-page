@@ -1,156 +1,165 @@
 @import "tailwindcss";
 
-/*
- * Custom styles live in cascade layers so that explicit Tailwind
- * utilities (e.g. `text-white` on a card title) always win over them.
- * Layer order in v4: theme -> base -> components -> utilities.
- */
+/* Keep the fallback for this page view if a web font misses the first paint. */
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-italic.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: optional;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: optional;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@theme {
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --color-paper: #faf8f2;
+  --color-ink: #29231f;
+  --color-accent: #942f26;
+  --color-muted: #696159;
+  --color-rule: #c9c4b8;
+  --color-wash: #f1ede4;
+}
 
 @layer base {
-  /* Clean minimal background */
   body {
-    background-color: #f5f1e8;
-    @apply font-mono;
+    @apply bg-paper text-ink font-sans text-lg leading-relaxed antialiased;
   }
-
+  h1, h2, h3, h4 {
+    @apply font-serif font-medium tracking-tight leading-tight text-balance;
+  }
   a {
-    @apply text-gray-700 font-mono font-bold;
-    text-decoration: none;
-    position: relative;
+    @apply transition-colors underline-offset-4 decoration-1 decoration-accent/60 hover:text-accent;
   }
-
-  a:hover {
-    @apply text-purple-600;
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent/15;
   }
 }
 
 @layer components {
-  .project-card {
-    text-decoration: none;
-    display: block;
+  .page-width {
+    @apply mx-auto w-[90%] max-w-[73.125rem] min-[721px]:w-[88%];
   }
-
+  .page-title {
+    @apply mb-6 max-w-[28ch] text-[clamp(2.5rem,5vw,3.8rem)] leading-[1.07] tracking-[-0.035em];
+  }
+  .kicker {
+    @apply font-sans text-[0.8rem] leading-normal font-semibold uppercase tracking-[0.15em] text-accent;
+  }
+  .text-link {
+    @apply text-accent font-medium underline decoration-accent/35 hover:decoration-accent;
+  }
+  .btn-primary, .btn-secondary {
+    @apply inline-block cursor-pointer rounded-sm border border-accent px-5 py-2.5 text-base font-semibold leading-snug transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
   .btn-primary {
-    @apply inline-block px-6 py-3 bg-gray-800 text-white border-2 border-gray-800;
-    @apply hover:bg-purple-600 hover:border-purple-600 hover:text-white;
-    @apply font-bold uppercase text-sm tracking-wider transition-all font-mono;
-    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply bg-accent text-white hover:bg-ink hover:border-ink hover:text-white;
   }
-
   .btn-secondary {
-    @apply inline-block px-6 py-3 bg-white text-gray-800 border-2 border-gray-800;
-    @apply hover:border-purple-600 hover:text-purple-600;
-    @apply font-bold uppercase text-sm tracking-wider transition-all font-mono;
-    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply text-accent hover:bg-accent/5;
   }
-
-  .cursor-blink {
-    display: inline-block;
-    width: 0.55em;
-    height: 1em;
-    background-color: #9333ea;
-    margin-left: 0.12em;
-    vertical-align: -0.12em;
-    animation: blink 1.1s steps(1) infinite;
-  }
-
-  @keyframes blink {
-    0%, 55% {
-      opacity: 1;
-    }
-    56%, 100% {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cursor-blink {
-      animation: none;
-    }
-  }
-
-  .btn-nav {
-    @apply px-4 py-2 bg-gray-800 text-white;
-    @apply hover:bg-purple-600 hover:text-white;
-    @apply font-bold transition-all;
-  }
-
   .prose {
-    @apply text-gray-700 leading-relaxed mb-4 font-mono;
+    @apply mb-5 max-w-[43rem] text-pretty wrap-anywhere;
   }
-  .prose > * + *,
-  .prose li > p + p {
-    @apply mt-6;
-  }
-  .prose p + p {
-    @apply mt-4;
+  .prose > * + *, .prose li > p + p, .prose details > * + * {
+    @apply mt-5;
   }
   .prose li + li {
     @apply mt-2;
   }
   .prose strong {
-    @apply text-gray-800 font-bold;
+    @apply font-semibold;
   }
-  .prose a:not(.btn-primary):not(.btn-nav) {
-    @apply font-mono font-bold;
-    text-decoration: underline;
-    text-decoration-color: #9333ea;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+  .prose a:not(.btn-primary, .btn-secondary) {
+    @apply text-accent underline hover:decoration-accent;
   }
-  .prose a:not(.btn-primary):not(.btn-nav):hover {
-    @apply text-purple-600;
+  .prose :is(h1, h2, h3, h4) {
+    @apply mt-10 mb-3;
   }
-  .prose strong a:not(.btn-primary):not(.btn-nav) {
-    @apply font-bold;
+  .prose :is(h1, h2) {
+    @apply text-3xl sm:text-4xl;
   }
-  .prose h1 {
-    @apply leading-tight text-3xl font-bold text-gray-800 mb-4 mt-8 font-mono;
-    border-bottom: 2px solid #9333ea;
-    padding-bottom: 8px;
+  .prose :is(h3, h4) {
+    @apply text-2xl;
   }
-  .prose h2 {
-    @apply leading-tight text-xl font-bold text-gray-800 mb-3 mt-8 font-mono;
-  }
-  .prose h2::before {
-    content: "## ";
-    @apply text-purple-600;
-  }
-  .prose h3 {
-    @apply leading-tight text-lg font-bold text-gray-800 mt-6 mb-2 font-mono;
-  }
-  .prose h3::before {
-    content: "### ";
-    @apply text-purple-600;
+  .prose :is(h1, h2, h3, h4) + * {
+    @apply mt-0;
   }
   .prose code {
-    @apply font-mono text-sm inline bg-black text-white py-1 px-2;
-    border-radius: 2px;
+    @apply font-mono text-[0.82em];
+  }
+  .prose :not(pre) > code {
+    @apply rounded-sm bg-wash px-1 py-0.5;
   }
   .prose pre {
-    @apply bg-black p-4 my-4 overflow-x-auto;
-    border-radius: 2px;
-    border-left: 4px solid #9333ea;
-  }
-  .prose pre code {
-    @apply block bg-transparent text-white p-0;
+    @apply overflow-x-auto rounded-sm p-5 leading-normal;
   }
   .prose blockquote {
-    @apply border-l-4 border-purple-600 bg-gray-50 p-4 my-4 font-mono;
+    @apply border-l-2 border-accent pl-5 font-serif text-2xl italic;
   }
-  .prose blockquote::before {
-    content: "> ";
-    @apply text-purple-600 font-bold;
+  .prose ul, .prose ol {
+    @apply pl-6 marker:text-accent;
   }
-  .prose ul,
-  .prose ol {
-    @apply pl-8 my-4 font-mono;
-  }
-  .prose ul {
-    list-style: none;
-  }
-  .prose ul li::before {
-    content: "• ";
-    @apply text-purple-600 font-bold mr-2;
-  }
+  .prose ul { @apply list-disc; }
+  .prose ol { @apply list-decimal; }
+  .prose hr { @apply my-10 border-rule; }
 }

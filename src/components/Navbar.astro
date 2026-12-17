@@ -1,37 +1,27 @@
 ---
+const links = [
+  ['/blog/', 'Writing'],
+  ['/projects/', 'Projects'],
+  ['/talks/', 'Talks'],
+  ['/videos/', 'Videos'],
+  ['/about/', 'About'],
+];
 ---
 
-<nav
-  class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center px-6 py-6 sm:px-12 bg-white border-b-2 border-gray-200"
-  role="navigation"
-  aria-label="Main navigation"
->
-  <a
-    class="font-mono text-2xl font-bold text-gray-800 hover:text-purple-600 transition-colors tracking-tight"
-    href="/"
-  >
-    #! /nirebu
-  </a>
-
-  <div class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end sm:gap-x-6 font-mono uppercase text-sm tracking-wider">
-    <a class="text-gray-700 hover:text-purple-600 font-bold transition-colors" href="/about/">
-      ABOUT
+<header class="page-width">
+  <nav class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-rule pt-5 pb-4 min-[721px]:py-6" aria-label="Main navigation">
+    <a class="flex items-center gap-[11px] font-serif text-[1.5625rem] leading-none font-[550] tracking-[-0.05em] hover:text-ink min-[901px]:text-[1.75rem]" href="/">
+      <img src="/favicon.svg" alt="" width="46" height="46" class="-mt-1 -mb-0.5 -ml-1 size-10 min-[721px]:size-[46px]" />
+      <span>Nicol<span class="text-accent">ò</span> Rebughini</span>
     </a>
-    <a class="text-purple-700 hover:text-purple-900 font-bold transition-colors" href="/books/email-reputation-explained-well/">
-      MY BOOK
-    </a>
-    <a class="text-gray-700 hover:text-purple-600 font-bold transition-colors" href="/videos/">
-      VIDEOS
-    </a>
-    <a class="text-gray-700 hover:text-purple-600 font-bold transition-colors" href="/talks/">
-      TALKS
-    </a>
-    <a class="text-gray-700 hover:text-purple-600 font-bold transition-colors" href="/projects/">
-      PROJECTS
-    </a>
-    <a class="text-gray-700 hover:text-purple-600 font-bold transition-colors" href="/tools/">
-      TOOLS
-    </a>
-    <a class="btn-nav" href="/blog/">BLOG</a>
-  </div>
-</nav>
+    <div class="flex w-full flex-wrap justify-between gap-2 text-sm leading-normal min-[721px]:w-auto min-[721px]:gap-4 min-[721px]:text-[0.9375rem] min-[901px]:gap-6.5">
+      {links.map(([href, label]) => (
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'location' : undefined}
+          class="hover:underline aria-[current]:text-accent aria-[current]:underline"
+        >{label}</a>
+      ))}
+    </div>
+  </nav>
+</header>
